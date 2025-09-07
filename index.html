@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeAlchemy - Prototype</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
+  <style>
+    body { margin: 0; padding: 0; }
+    canvas { display: block; margin: auto; }
+  </style>
+</head>
+<body>
+
+<script>
+  const config = {
+    type: Phaser.AUTO,
+    width: 800,
+    height: 600,
+    physics: { default: "arcade" },
+    scene: { preload, create, update }
+  };
+
+  let player, treasure, cursors;
+
+  function preload() {
+    // Sprite base (puoi sostituire con immagini tue)
+    this.load.image("player", "https://labs.phaser.io/assets/sprites/phaser-dude.png");
+    this.load.image("treasure", "https://labs.phaser.io/assets/sprites/coin.png");
+  }
+
+  function create() {
+    player = this.physics.add.sprite(100, 300, "player");
+    treasure = this.physics.add.sprite(700, 300, "treasure");
+
+    cursors = this.input.keyboard.createCursorKeys();
+
+    // Collisione: se il player tocca il tesoro, vince
+    this.physics.add.overlap(player, treasure, () => {
+      alert("🎉 Bravo! Hai raggiunto il tesoro!");
+      player.setPosition(100, 300); // reset livello
+    });
+  }
+
+  function update() {
+    player.setVelocity(0);
+
+    if (cursors.left.isDown) player.setVelocityX(-160);
+    if (cursors.right.isDown) player.setVelocityX(160);
+    if (cursors.up.isDown) player.setVelocityY(-160);
+    if (cursors.down.isDown) player.setVelocityY(160);
+  }
+
+  new Phaser.Game(config);
+</script>
+
+</body>
+</html>
